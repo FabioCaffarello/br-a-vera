@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "moduleDetection": "force",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "noPropertyAccessFromIndexSignature": true,
+
+    "noEmit": true,
+    "sourceMap": true,
+    "types": ["node"],
+
+    /*
+     * O alias `@/` do Next/shadcn.
+     *
+     * A convenção do repositório é import relativo, e ela continua valendo em
+     * `packages/`. `apps/web` é a exceção: a CLI do shadcn gera componentes com
+     * `@/lib/utils` cravado, e reescrever cada um à mão seria uma dívida por
+     * componente adicionado.
+     *
+     * Está declarado aqui, e não só em `apps/web/tsconfig.json`, porque este é
+     * o tsconfig que o dependency-cruiser lê (`.dependency-cruiser.cjs`). Sem a
+     * entrada, todo import por alias ficaria irresolúvel e o `arch:check`
+     * passaria por não estar enxergando as arestas — que é justamente o modo de
+     * falhar que o `arch:test` existe para evitar.
+     */
+    "paths": { "@/*": ["./apps/web/src/*"] }
+  },
+  "exclude": ["node_modules", "dist", ".next"]
+}

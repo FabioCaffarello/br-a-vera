@@ -1,0 +1,51 @@
+# Dependências e build
+node_modules/
+dist/
+# Saída do `vitest --coverage`, e **ancorada de propósito**.
+#
+# Um `coverage/` sem âncora casa em qualquer profundidade — inclusive num
+# diretório de domínio chamado `coverage/`. No projeto de origem, quatro arquivos
+# de código-fonte ficaram fora do git por PRs a fio, e `git add -A` os pulava em
+# silêncio: um clone limpo não compilava, e nada denunciava porque a árvore de
+# trabalho local estava completa.
+#
+# Cobertura de teste é artefato de raiz e de workspace; domínio pode se chamar
+# `coverage` em qualquer lugar.
+/coverage/
+packages/*/coverage/
+apps/*/coverage/
+.next/
+# Gerado por `next typegen`, e ele referencia `.next/types/` — versionar traria
+# um arquivo que só compila depois do build. O `typecheck` de apps/web gera.
+next-env.d.ts
+*.tsbuildinfo
+.turbo/
+
+# Sistema / IDE
+.DS_Store
+*.log
+.idea/
+.vscode/
+.cursor/mcp.json
+*.swp
+*.swo
+
+# Auth, secrets e capturas de tráfego
+.env
+.env.*
+*.har
+access-token
+*-cookie
+storage-state.json
+browser-profile/
+
+# Relatórios pessoais e artefatos gerados
+relatorio-*.html
+relatorio-*.pdf
+*.pdf
+screenshots/
+data/
+# Export do repositório para levar contexto a outra ferramenta. Não é entregável,
+# e um zip de 800 KB no histórico do git não sai mais de lá.
+*.zip
+

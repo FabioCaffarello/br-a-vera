@@ -1,0 +1,21 @@
+{
+  "name": "@br-a-vera/cli",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CLI `bravera` — o caminho de dados é determinístico e sem IA.",
+  "bin": {
+    "bravera": "./bin/bravera.mjs"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "dev": "tsx src/main.ts"
+  },
+  "dependencies": {
+    "@br-a-vera/collectors": "*",
+    "@br-a-vera/composition": "*",
+    "@br-a-vera/core": "*",
+    "commander": "^14.0.1",
+    "tsx": "^4.20.3"
+  }
+}

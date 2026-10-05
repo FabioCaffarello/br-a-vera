@@ -1,0 +1,17 @@
+{
+  "name": "@br-a-vera/collectors",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Coleta de fontes externas: HTTP por site, credencial e definições declarativas de coletor.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^4.5.4"
+  }
+}

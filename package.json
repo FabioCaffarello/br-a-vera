@@ -1,0 +1,45 @@
+{
+  "name": "br-a-vera",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Plataforma privada de análise e diligência política — fatos com procedência, motores determinísticos e leitura interpretativa separada.",
+  "engines": {
+    "node": ">=20.18.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm --workspace @br-a-vera/web run dev",
+    "build:web": "npm --workspace @br-a-vera/web run build",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "arch:check": "depcruise --config .dependency-cruiser.cjs --output-type err packages apps tools",
+    "arch:graph": "depcruise --config .dependency-cruiser.cjs --output-type dot packages apps | dot -T svg -o docs/architecture-graph.svg",
+    "arch:test": "node tools/arch/verify-rules.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "db:generate": "npm --workspace @br-a-vera/core exec drizzle-kit generate",
+    "verify": "npm run typecheck && npm run lint && npm run lint:test && npm run arch:check && npm run arch:test && npm run test",
+    "cli": "bravera",
+    "lint:test": "node tools/lint/verify-rules.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.0.15",
+    "@typescript-eslint/parser": "^8.69.0",
+    "@vitest/coverage-v8": "^3.2.7",
+    "dependency-cruiser": "^18.2.0",
+    "drizzle-kit": "^0.31.10",
+    "eslint": "^10.9.1",
+    "globals": "^17.12.0",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.69.0",
+    "vitest": "^3.2.4"
+  }
+}

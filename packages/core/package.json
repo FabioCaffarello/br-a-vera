@@ -1,0 +1,24 @@
+{
+  "name": "@br-a-vera/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Domínio, aplicação e infraestrutura. TypeScript puro, sem framework.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.18.0",
+    "decimal.js-light": "^2.5.1",
+    "drizzle-orm": "^0.45.2",
+    "eventemitter2": "^6.4.9",
+    "zod": "^4.5.4"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.10"
+  }
+}

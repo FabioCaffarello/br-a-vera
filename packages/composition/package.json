@@ -1,0 +1,21 @@
+{
+  "name": "@br-a-vera/composition",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Composition root: container de DI e providers, compartilhado pelo CLI e pela aplicação web.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@br-a-vera/collectors": "*",
+    "@br-a-vera/core": "*",
+    "drizzle-orm": "^0.45.2",
+    "eventemitter2": "^6.4.9",
+    "zod": "^4.5.4"
+  }
+}
